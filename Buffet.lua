@@ -298,6 +298,8 @@ function Core:OnTimerCallback()
     Core.nextScanTimer = nil
     if InCombatLockdown() then
         Core.dirty = true
+    elseif MacroFrame and MacroFrame:IsShown() then
+        Core:EnableDelayedScan()
     else
         Core:Scan()
     end
