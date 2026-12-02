@@ -232,7 +232,7 @@ end
 
 function Buffet:PLAYER_REGEN_ENABLED()
     if Core.dirty then
-        Core:EnableDelayedScan()
+        Core:QueueScan()
     end
 end
 
@@ -278,9 +278,17 @@ function Core:ResetAvailableItems()
     end
 end
 
+function Core:IsMacroFrameOpen()
+    return MacroFrame and MacroFrame:IsShown()
+end
+
+function Core:ShouldDeferScan()
+    return InCombatLockdown() or self:IsMacroFrameOpen()
+end
+
 function Core:QueueScan()
-    if InCombatLockdown() then
-        self.dirty = true -- try when out of combat (regen event)
+    if self:ShouldDeferScan() then
+        self.dirty = true
     else
         self:EnableDelayedScan()
     end
@@ -296,10 +304,8 @@ end
 
 function Core:OnTimerCallback()
     Core.nextScanTimer = nil
-    if InCombatLockdown() then
+    if Core:ShouldDeferScan() then
         Core.dirty = true
-    elseif MacroFrame and MacroFrame:IsShown() then
-        Core:EnableDelayedScan()
     else
         Core:Scan()
     end
@@ -1143,6 +1149,14 @@ SLASH_BUFFET1 = "/buffet"
 SlashCmdList["BUFFET"] = function(message, editbox)
     Core:SlashHandler(message, editbox)
 end
+
+EventUtil.ContinueOnAddOnLoaded("Blizzard_MacroUI", function()
+    MacroFrame:HookScript("OnHide", function()
+        if Core.dirty then
+            Core:QueueScan()
+        end
+    end)
+end)
 
 -- Export
 ns.Core = Core

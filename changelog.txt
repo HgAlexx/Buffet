@@ -1,3 +1,8 @@
+### 154
+
+* Prevent scan when macro frame is opened (based on a fix by icbat)
+
+
 ### 153
 
 * Fixed German detections for Forever
