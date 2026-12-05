@@ -80,6 +80,7 @@ For Retail, Mists, TBC, Classic and Forever:
 Configuration panels and messages are localized for:
 - English (enUS)
 - French (frFR)
+- Simplified Chinese (zhCN) provided by yangbohz
 
 
 ---
