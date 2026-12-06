@@ -8,4 +8,5 @@ enable-nolib-creation: no
 
 ignore:
     - "inv_misc_food_dimsum.jpg"
+    - "TEST.md"
 

@@ -1,3 +1,9 @@
+### 155
+
+* Improved Simplified Chinese support for Retail
+* Improved Simplified Chinese support for other game flavors, provided by yangbohz
+
+
 ### 154
 
 * Prevent scan when macro frame is opened (based on a fix by icbat)

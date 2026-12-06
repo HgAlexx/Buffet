@@ -13,6 +13,8 @@ local string_match = string.match
 local string_find = string.find
 local string_lower = string.lower
 local string_join = string.join
+local table_concat = table.concat
+
 
 -- Parameters
 do
@@ -81,18 +83,19 @@ function Utility.Debug(...)
     if Utility.Mode == 2 then
         print(debugColoredAddonName, ...)
     else
-        local arg = {...}
-        local t = ""
-        for i, v in ipairs(arg) do
+        local parts = {debugColoredAddonName}
+        for _, v in ipairs({...}) do
             if type(v) == "table" then
+                local entries = {}
                 for k, w in pairs(v) do
-                    t = t .. ", " .. k .. "=" .. tostring(w)
+                    entries[#entries + 1] = tostring(k) .. "=" .. tostring(w)
                 end
+                parts[#parts + 1] = table_concat(entries, ", ")
             else
-                t = t .. " " .. tostring(v)
+                parts[#parts + 1] = tostring(v)
             end
         end
-        DEFAULT_CHAT_FRAME:AddMessage(debugColoredAddonName .. t)
+        DEFAULT_CHAT_FRAME:AddMessage(table_concat(parts, " "))
     end
     --@end-debug@
 end

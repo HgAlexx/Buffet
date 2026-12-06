@@ -1017,9 +1017,10 @@ function Core:SlashHandler(message, editbox)
                     local itemData = self:MakeNewItemData(itemId, itemClassId, itemSubClassId)
                     itemData = Engine.ParseTexts(texts, itemData)
                     itemData.isRestricted = Engine.CheckRestriction(itemId)
-                    self:PrintItemData(itemString, itemData)
+                    self:PrintItemData(itemLink, itemData)
 
                     Utility.Debug(itemData)
+                    Utility.Debug("texts=", texts)
                 end
             end
         else

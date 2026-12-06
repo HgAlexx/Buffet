@@ -39,6 +39,7 @@ For Retail:
 - Italiano (itIT)
 - Brazilian Portuguese (ptBR) provided by Lucas Fell
 - Русский (ruRU) provided by ZamestoTV
+- Simplified Chinese (zhCN) provided by Witnesscm and mZHg
 
 For Forever:
 - English (enUS)
@@ -46,6 +47,7 @@ For Forever:
 - Español (esES)
 - Brazilian Portuguese (ptBR) provided by Lucas Fell
 - Français (frFR)
+- Simplified Chinese (zhCN) provided by Witnesscm and yangbohz
 
 For Mists:
 - English (enUS)
@@ -54,6 +56,7 @@ For Mists:
 - Français (frFR)
 - Brazilian Portuguese (ptBR) provided by Lucas Fell
 - Korean (koKR) provided by coderhyme
+- Simplified Chinese (zhCN) provided by Witnesscm and yangbohz
 
 For TBC:
 - English (enUS)
@@ -61,6 +64,7 @@ For TBC:
 - Español (esES)
 - Français (frFR)
 - Brazilian Portuguese (ptBR) provided by Lucas Fell
+- Simplified Chinese (zhCN) provided by Witnesscm and yangbohz
 
 For Classic:
 - English (enUS)
@@ -68,12 +72,8 @@ For Classic:
 - Español (esES)
 - Brazilian Portuguese (ptBR) provided by Lucas Fell
 - Français (frFR)
+- Simplified Chinese (zhCN) provided by Witnesscm and yangbohz
 
-
-Partially supporting the following localizations:
-
-For Retail, Mists, TBC, Classic and Forever:
-- Simplified Chinese (zhCN) provided by Witnesscm, with additional fixes for WtLK by clijiac
 
 ---
 
