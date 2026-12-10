@@ -1,3 +1,8 @@
+### 156
+
+* Fixed Simplified Chinese detections, provided by yangbohz
+
+
 ### 155
 
 * Improved Simplified Chinese support for Retail
