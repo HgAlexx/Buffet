@@ -34,7 +34,7 @@ if Utility.IsTBC and GetLocale() == "zhCN" then
 
     Locales.Patterns.Bandage = {
         {
-            pattern = "在([%d%.]+)秒.-恢复.-([%d%.]+)点生命值",
+            pattern = "在([%d%.]+)秒.-恢复[^%d,]*([%d,%.]+)点生命值",
             healthIndex = 2,
             manaIndex = nil,
             pct = false
@@ -57,13 +57,13 @@ if Utility.IsTBC and GetLocale() == "zhCN" then
         },
         -- Range form: X to Y health ... A to B mana (ExtractValue averages the two)
         {
-            pattern = "([%d%.]+)到([%d%.]+)点生命值.-([%d%.]+)到([%d%.]+)点法力值",
+            pattern = "([%d,%.]+)到([%d,%.]+)点生命值.-([%d,%.]+)到([%d,%.]+)点法力值",
             healthIndex = { 1, 2 },
             manaIndex = { 3, 4 },
             pct = false
         },
         {
-            pattern = "([%d%.]+)到([%d%.]+)点法力值.-([%d%.]+)到([%d%.]+)点生命值",
+            pattern = "([%d,%.]+)到([%d,%.]+)点法力值.-([%d,%.]+)到([%d,%.]+)点生命值",
             healthIndex = { 3, 4 },
             manaIndex = { 1, 2 },
             pct = false
@@ -80,14 +80,14 @@ if Utility.IsTBC and GetLocale() == "zhCN" then
     Locales.Patterns.Health = {
         -- "Restores X to Y health" (health potions)
         {
-            pattern = "([%d%.]+)到([%d%.]+)点生命值",
+            pattern = "([%d,%.]+)到([%d,%.]+)点生命值",
             healthIndex = { 1, 2 },
             manaIndex = nil,
             pct = false
         },
         -- "Restores X health over N sec" (food/bandages: duration first, value second)
         {
-            pattern = "在([%d%.]+)秒.-恢复.-([%d%.]+)点生命值",
+            pattern = "在([%d%.]+)秒.-恢复[^%d,]*([%d,%.]+)点生命值",
             healthIndex = 2,
             manaIndex = nil,
             pct = false
@@ -104,14 +104,14 @@ if Utility.IsTBC and GetLocale() == "zhCN" then
     Locales.Patterns.Mana = {
         -- "Restores X to Y mana" (mana potions)
         {
-            pattern = "([%d%.]+)到([%d%.]+)点法力值",
+            pattern = "([%d,%.]+)到([%d,%.]+)点法力值",
             healthIndex = nil,
             manaIndex = { 1, 2 },
             pct = false
         },
         -- "Restores X mana over N sec" (drinks)
         {
-            pattern = "在([%d%.]+)秒.-恢复.-([%d%.]+)点法力值",
+            pattern = "在([%d%.]+)秒.-恢复[^%d,]*([%d,%.]+)点法力值",
             healthIndex = nil,
             manaIndex = 2,
             pct = false
